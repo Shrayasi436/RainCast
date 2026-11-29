@@ -1,0 +1,310 @@
+{
+  "generated_at_utc": "2026-11-29T04:17:35.674252+00:00",
+  "dataset_source": "Open-Meteo ERA5 Historical Weather Reanalysis",
+  "target_column": "rain_sum",
+  "feature_columns": [
+    "temperature_2m_max",
+    "temperature_2m_min",
+    "temperature_2m_mean",
+    "temp_range",
+    "relative_humidity_2m_mean",
+    "relative_humidity_2m_max",
+    "relative_humidity_2m_min",
+    "humidity_spread",
+    "dew_point_2m_mean",
+    "dew_point_depression",
+    "surface_pressure_mean",
+    "pressure_msl_mean",
+    "cloud_cover_mean",
+    "wind_speed_10m_max",
+    "wind_gusts_10m_max",
+    "shortwave_radiation_sum",
+    "et0_fao_evapotranspiration",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos",
+    "latitude",
+    "longitude",
+    "elevation"
+  ],
+  "excluded_leaky_columns": [
+    "precipitation_hours",
+    "precipitation_sum",
+    "weather_code"
+  ],
+  "split_strategy": "Chronological out-of-time split (prevents temporal autocorrelation leakage)",
+  "split_date": "2024-01-01",
+  "train_date_range": [
+    "2016-01-01",
+    "2023-12-31"
+  ],
+  "test_date_range": [
+    "2024-01-01",
+    "2026-11-22"
+  ],
+  "train_rows": 17532,
+  "test_rows": 6342,
+  "selected_model": "Random Forest Regressor",
+  "selected_metrics": {
+    "mae": 2.3065,
+    "rmse": 5.7636,
+    "r2": 0.705,
+    "rainy_day_mae": 3.7929,
+    "rainy_day_rmse": 7.5514,
+    "category_accuracy": 0.774,
+    "category_macro_f1": 0.6652
+  },
+  "candidate_comparison": [
+    {
+      "model_name": "Random Forest Regressor",
+      "mae": 2.3065,
+      "rmse": 5.7636,
+      "r2": 0.705,
+      "rainy_day_mae": 3.7929,
+      "rainy_day_rmse": 7.5514,
+      "category_accuracy": 0.774,
+      "category_macro_f1": 0.6652
+    },
+    {
+      "model_name": "HistGradientBoosting Regressor",
+      "mae": 2.5942,
+      "rmse": 6.0145,
+      "r2": 0.6787,
+      "rainy_day_mae": 3.8949,
+      "rainy_day_rmse": 7.8581,
+      "category_accuracy": 0.524,
+      "category_macro_f1": 0.4343
+    },
+    {
+      "model_name": "Ridge Regression (Baseline)",
+      "mae": 3.4287,
+      "rmse": 7.7792,
+      "r2": 0.4626,
+      "rainy_day_mae": 5.019,
+      "rainy_day_rmse": 9.9184,
+      "category_accuracy": 0.6331,
+      "category_macro_f1": 0.4495
+    }
+  ],
+  "per_city_test_metrics": {
+    "Bengaluru": {
+      "mae": 1.6097,
+      "rmse": 3.2533,
+      "r2": 0.5572,
+      "rainy_day_mae": 2.716,
+      "rainy_day_rmse": 4.3061,
+      "category_accuracy": 0.8259,
+      "category_macro_f1": 0.6454,
+      "test_rows": 1057,
+      "actual_mean_mm": 2.683,
+      "predicted_mean_mm": 2.719
+    },
+    "Chennai": {
+      "mae": 2.223,
+      "rmse": 5.5367,
+      "r2": 0.7226,
+      "rainy_day_mae": 3.1118,
+      "rainy_day_rmse": 6.7557,
+      "category_accuracy": 0.6991,
+      "category_macro_f1": 0.5614,
+      "test_rows": 1057,
+      "actual_mean_mm": 3.96,
+      "predicted_mean_mm": 3.128
+    },
+    "Delhi": {
+      "mae": 1.7192,
+      "rmse": 5.7403,
+      "r2": 0.5087,
+      "rainy_day_mae": 3.9777,
+      "rainy_day_rmse": 9.1401,
+      "category_accuracy": 0.7067,
+      "category_macro_f1": 0.5697,
+      "test_rows": 1057,
+      "actual_mean_mm": 2.577,
+      "predicted_mean_mm": 2.217
+    },
+    "Kolkata": {
+      "mae": 2.8612,
+      "rmse": 5.7221,
+      "r2": 0.6626,
+      "rainy_day_mae": 4.5696,
+      "rainy_day_rmse": 7.3943,
+      "category_accuracy": 0.7786,
+      "category_macro_f1": 0.8111,
+      "test_rows": 1057,
+      "actual_mean_mm": 5.874,
+      "predicted_mean_mm": 5.083
+    },
+    "Mumbai": {
+      "mae": 2.8853,
+      "rmse": 7.6034,
+      "r2": 0.7841,
+      "rainy_day_mae": 5.944,
+      "rainy_day_rmse": 11.0143,
+      "category_accuracy": 0.7919,
+      "category_macro_f1": 0.6671,
+      "test_rows": 1057,
+      "actual_mean_mm": 6.777,
+      "predicted_mean_mm": 5.217
+    },
+    "Shillong": {
+      "mae": 2.5403,
+      "rmse": 5.8796,
+      "r2": 0.636,
+      "rainy_day_mae": 3.1659,
+      "rainy_day_rmse": 6.6368,
+      "category_accuracy": 0.8411,
+      "category_macro_f1": 0.731,
+      "test_rows": 1057,
+      "actual_mean_mm": 4.053,
+      "predicted_mean_mm": 4.54
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "shortwave_radiation_sum",
+      "importance_rmse_drop": 2.3685,
+      "std": 0.1785,
+      "train_corr_with_rain": -0.476
+    },
+    {
+      "feature": "relative_humidity_2m_mean",
+      "importance_rmse_drop": 1.5012,
+      "std": 0.0501,
+      "train_corr_with_rain": 0.3909
+    },
+    {
+      "feature": "relative_humidity_2m_min",
+      "importance_rmse_drop": 0.684,
+      "std": 0.0786,
+      "train_corr_with_rain": 0.4705
+    },
+    {
+      "feature": "wind_gusts_10m_max",
+      "importance_rmse_drop": 0.5457,
+      "std": 0.0308,
+      "train_corr_with_rain": 0.2272
+    },
+    {
+      "feature": "cloud_cover_mean",
+      "importance_rmse_drop": 0.4194,
+      "std": 0.0103,
+      "train_corr_with_rain": 0.4043
+    },
+    {
+      "feature": "wind_speed_10m_max",
+      "importance_rmse_drop": 0.3744,
+      "std": 0.0132,
+      "train_corr_with_rain": 0.187
+    },
+    {
+      "feature": "dew_point_depression",
+      "importance_rmse_drop": 0.2765,
+      "std": 0.0148,
+      "train_corr_with_rain": -0.3291
+    },
+    {
+      "feature": "et0_fao_evapotranspiration",
+      "importance_rmse_drop": 0.2022,
+      "std": 0.0069,
+      "train_corr_with_rain": -0.3837
+    },
+    {
+      "feature": "pressure_msl_mean",
+      "importance_rmse_drop": 0.1891,
+      "std": 0.0328,
+      "train_corr_with_rain": -0.281
+    },
+    {
+      "feature": "doy_cos",
+      "importance_rmse_drop": 0.1467,
+      "std": 0.0476,
+      "train_corr_with_rain": -0.2553
+    },
+    {
+      "feature": "dew_point_2m_mean",
+      "importance_rmse_drop": 0.1178,
+      "std": 0.0313,
+      "train_corr_with_rain": 0.2495
+    },
+    {
+      "feature": "temperature_2m_max",
+      "importance_rmse_drop": 0.0839,
+      "std": 0.0312,
+      "train_corr_with_rain": -0.1128
+    },
+    {
+      "feature": "surface_pressure_mean",
+      "importance_rmse_drop": 0.0687,
+      "std": 0.0333,
+      "train_corr_with_rain": -0.0328
+    },
+    {
+      "feature": "temp_range",
+      "importance_rmse_drop": 0.0663,
+      "std": 0.0102,
+      "train_corr_with_rain": -0.4307
+    },
+    {
+      "feature": "doy_sin",
+      "importance_rmse_drop": 0.044,
+      "std": 0.0162,
+      "train_corr_with_rain": -0.1714
+    },
+    {
+      "feature": "relative_humidity_2m_max",
+      "importance_rmse_drop": 0.0396,
+      "std": 0.0101,
+      "train_corr_with_rain": 0.1848
+    },
+    {
+      "feature": "temperature_2m_min",
+      "importance_rmse_drop": 0.0242,
+      "std": 0.0126,
+      "train_corr_with_rain": 0.1508
+    },
+    {
+      "feature": "longitude",
+      "importance_rmse_drop": 0.0156,
+      "std": 0.005,
+      "train_corr_with_rain": 0.0445
+    },
+    {
+      "feature": "latitude",
+      "importance_rmse_drop": 0.0149,
+      "std": 0.0097,
+      "train_corr_with_rain": 0.0104
+    },
+    {
+      "feature": "elevation",
+      "importance_rmse_drop": 0.0141,
+      "std": 0.0035,
+      "train_corr_with_rain": 0.0121
+    },
+    {
+      "feature": "humidity_spread",
+      "importance_rmse_drop": 0.0083,
+      "std": 0.0055,
+      "train_corr_with_rain": -0.4467
+    },
+    {
+      "feature": "month_cos",
+      "importance_rmse_drop": -0.0031,
+      "std": 0.0062,
+      "train_corr_with_rain": -0.1988
+    },
+    {
+      "feature": "temperature_2m_mean",
+      "importance_rmse_drop": -0.0099,
+      "std": 0.0035,
+      "train_corr_with_rain": 0.0274
+    },
+    {
+      "feature": "month_sin",
+      "importance_rmse_drop": -0.0237,
+      "std": 0.0332,
+      "train_corr_with_rain": -0.2289
+    }
+  ]
+}
